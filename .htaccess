@@ -1,0 +1,35 @@
+# rein-digital.com – Apache-Konfiguration (IONOS Webhosting)
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset utf-8
+
+RewriteEngine On
+
+# Immer HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ---- Alte WordPress-Adressen -> neue Seiten (301 = dauerhaft umgezogen) ----
+# Rechtliches
+RewriteRule ^datenschutzerklarung/?$ /datenschutz.html [R=301,L]
+RewriteRule ^impressum/?$ /impressum.html [R=301,L]
+
+# Bücher & Poster
+RewriteRule ^bucher/?$ /buecher.html [R=301,L]
+RewriteRule ^(flight-levels-poster|flight-levels-und-haltungen)/?$ /buecher.html#poster [R=301,NE,L]
+
+# Kontakt / Termin
+RewriteRule ^(kontakt|strategiegespraech|workshopanfrage|fl-3-d-booking)/?$ /#termin [R=301,NE,L]
+RewriteRule ^kurzcheck/?$ /#check [R=301,NE,L]
+
+# Angebote
+RewriteRule ^flow-maker(/executive-health-series)?/?$ /health-series.html [R=301,L]
+RewriteRule ^(okonomie(/.*)?|fl-systemarchitektur|flightlevelsfuroma)/?$ /flow-steuerung.html [R=301,L]
+RewriteRule ^(haltungsbasierte-organisationsentwicklung|aspekte-der-organisationsentwicklung|die-stille-revolution-der-haltung|metanoia-vs-steampunk|kulturwandel|fuhrungsversagen|leanpractise/leadership)/?$ /haltung-fuehrung.html [R=301,L]
+
+# Alter Blog -> Substack
+RewriteRule ^(leanpractise|leanpractise/gedanken|agileisdead|agilecoach|fraktaleorganisationen|produktivitatsfalle|richtigesprache|risikomanagement|steampunkforecasting|steampunkschooling)/?$ https://www.haltungsbasiert.org/ [R=301,L]
+
+# Sonstiges
+RewriteRule ^startseite-alt/?$ / [R=301,L]
+RewriteRule ^wp-sitemap.*\.xml$ / [R=301,L]
